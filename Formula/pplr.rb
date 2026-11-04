@@ -2,13 +2,13 @@
 # below and the commit it names: edit the template, not this file, which the
 # next render replaces.
 #   template  packaging/homebrew/pplr.rb
-#   tag       v2.0.1
-#   commit    733e12742185ac3ef7e49da62e905c491ad70619
+#   tag       v2.0.2
+#   commit    ff7d209d53bdbb36d29ad56196f1ce288aa7be07
 class Pplr < Formula
   desc "Personal relationship manager over a plain-text People tree"
   homepage "https://github.com/matthewsinclair/pplr"
-  url "https://github.com/matthewsinclair/pplr/releases/download/v2.0.1/pplr-2.0.1-aarch64-apple-darwin.tar.gz"
-  sha256 "4f6593acc2cf149aced3c3798ab34e92c697f51739f70b9528e608a6f7170bb0"
+  url "https://github.com/matthewsinclair/pplr/releases/download/v2.0.2/pplr-2.0.2-aarch64-apple-darwin.tar.gz"
+  sha256 "38a4c9e1209c454e90faa7381dae0912dc5c308765014c38724e61e1f29ba03a"
   license "MIT"
 
   # macOS on Apple silicon alone, as Intent's Mac target (hv, 2026-11-02). The
@@ -45,7 +45,7 @@ class Pplr < Formula
     files = Dir.glob("**/*", File::FNM_DOTMATCH, base: libexec).select do |f|
       (libexec/f).file? && !(libexec/f).symlink? && f != ".pplr-install"
     end
-    lines = ["# tool: pplr", "# version: 2.0.1", "# source_commit: 733e12742185ac3ef7e49da62e905c491ad70619", "# managed_by: brew"]
+    lines = ["# tool: pplr", "# version: 2.0.2", "# source_commit: ff7d209d53bdbb36d29ad56196f1ce288aa7be07", "# managed_by: brew"]
     lines += files.sort.map { |f| "#{(libexec/f).sha256}  #{f}" }
     (libexec/".pplr-install").write("#{lines.join("\n")}\n")
     bin.install_symlink libexec/"bin/pplr"
